@@ -68,12 +68,12 @@ $teamMembers = [
         'photo' => 'assets/img/team/avatar-placeholder.svg',
     ],
     [
-        'name' => '',
-        'nim' => '',
-        'major' => '',
-        'campus' => '',
+        'name' => 'Pandu Sabdanabi',
+        'nim' => ' A11.2025.16195',
+        'major' => ' Teknik Informatika',
+        'campus' => ' Universitas Dian Nuswantoro',
         'role' => 'Anggota 2',
-        'photo' => 'assets/img/team/avatar-placeholder.svg',
+        'photo' => 'assets/img/team/member-2.jpeg',
     ],
     [
         'name' => 'Afriansyah Yogatama',
