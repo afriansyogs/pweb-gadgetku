@@ -33,7 +33,7 @@
     const themeIcon = document.getElementById("theme-icon");
 
     function getTheme() {
-      return root.getAttribute("data-bs-theme") || "light";
+      return root.getAttribute("data-bs-theme") || "dark";
     }
 
     function updateToggle(isDark) {

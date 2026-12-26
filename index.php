@@ -98,27 +98,34 @@ require 'header.php';
   <?php endif; ?>
   <main>
 
-    <section id="hero" class="text-center bg-primary-subtle py-5 text-md-start">
-      <div class="container pt-5 pb-md-3">
-        <div class="d-md-flex flex-md-row-reverse align-items-center justify-content-between gap-4 gap-lg-5">
-          <img src="assets/img/hero-accessories.jpg" class="img-fluid rounded-4 shadow-sm mb-4 mb-md-0 hero-img flex-shrink-0"
-            alt="Koleksi aksesoris gadget modern GadgetKu" />
-          <div>
-            <span class="badge text-bg-primary rounded-pill mb-3 px-3 py-2">Katalog Aksesoris Gadget</span>
-            <h1 class="fw-bold display-5 mb-3">
-              Upgrade Setup Gadgetmu, Setiap Hari
+    <section id="hero" class="hero-section min-vh-100 d-flex align-items-center py-5 border-bottom">
+      <div class="container pt-5">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-12 col-lg-6 text-center text-lg-start">
+            <h1 class="display-3 fw-semibold lh-sm mb-3">
+              Aksesoris Gadget<br />Dirancang untuk<br />Anda
             </h1>
-            <p class="lead mb-4">
-              Temukan casing, charger GaN, earphone TWS, mouse, hingga keyboard pilihan dengan spesifikasi lengkap dan info stok terbaru.
+            <p class="text-body-secondary mb-4 mx-auto mx-lg-0" style="max-width: 440px;">
+              Temukan casing, charger GaN, earphone TWS, mouse, hingga keyboard pilihan dengan spesifikasi lengkap dan kualitas terpercaya.
             </p>
-            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start mb-0">
-              <a href="#products" class="btn btn-primary px-4 py-2">
-                <i class="bi bi-grid me-1" aria-hidden="true"></i>Jelajahi Produk
+            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3">
+              <a href="#products" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
+                Lihat Produk
               </a>
-              <a href="#about" class="btn btn-outline-primary px-4 py-2">
-                Tentang Kami
+              <a href="#gallery" class="link-body-emphasis text-decoration-none fw-medium small d-inline-flex align-items-center gap-2">
+                <i class="bi bi-record-circle text-body-secondary" aria-hidden="true"></i>
+                <span>Selengkapnya</span>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
               </a>
             </div>
+            <p class="small text-body-secondary mt-4 mb-0 d-inline-flex align-items-center gap-2">
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <time id="liveDateTime" datetime=""></time>
+            </p>
+          </div>
+          <div class="col-12 col-lg-6 text-center">
+            <img src="assets/img/hero-gadget.png" class="img-fluid hero-img"
+              alt="Aksesoris gadget modern GadgetKu" />
           </div>
         </div>
       </div>
@@ -258,7 +265,7 @@ require 'header.php';
       </div>
     </section>
 
-    <section id="gallery" class="bg-primary-subtle py-5">
+    <section id="gallery" class="section-soft py-5 border-top border-bottom">
       <div class="container">
         <div class="text-center mb-4">
           <h2 class="fw-bold display-5">Gallery</h2>

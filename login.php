@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $flash = getFlash();
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8" />
@@ -57,9 +57,9 @@ $flash = getFlash();
   <script>
     function getSavedTheme() {
       try {
-        return localStorage.getItem("theme") || "light";
+        return localStorage.getItem("theme") || "dark";
       } catch (error) {
-        return "light";
+        return "dark";
       }
     }
     document.documentElement.setAttribute("data-bs-theme", getSavedTheme());
@@ -74,7 +74,7 @@ $flash = getFlash();
   <link rel="icon" href="assets/img/logo.png" />
 </head>
 
-<body class="bg-body-tertiary vh-100 overflow-hidden d-flex flex-column" style="height: 100dvh;">
+<body class="auth-page vh-100 overflow-hidden d-flex flex-column position-relative" style="height: 100dvh;">
   <?php if ($flash || $error !== ''): ?>
     <div class="position-fixed top-0 start-50 translate-middle-x p-3 w-100 mt-2" style="max-width: 420px; z-index: 1080;">
       <?php if ($flash): ?>
@@ -91,7 +91,7 @@ $flash = getFlash();
       <?php endif; ?>
     </div>
   <?php endif; ?>
-  <header class="py-3">
+  <header class="py-3 position-relative z-1">
     <div class="container d-flex justify-content-between align-items-center">
       <a href="index.php" class="text-decoration-none text-body-secondary small fw-medium d-inline-flex align-items-center gap-1">
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
@@ -104,9 +104,9 @@ $flash = getFlash();
     </div>
   </header>
 
-  <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3 pb-4">
+  <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3 pb-4 position-relative z-1">
     <div class="w-100" style="max-width: 400px;">
-      <div class="card border rounded-4 shadow-sm p-4 p-sm-5 bg-body">
+      <div class="card border rounded-4 shadow p-4 p-sm-5 bg-body auth-card">
         <div class="text-center mb-4">
           <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary mb-3"
             style="width: 48px; height: 48px;">
@@ -152,7 +152,7 @@ $flash = getFlash();
     const themeIcon = document.getElementById("theme-icon");
 
     function getTheme() {
-      return root.getAttribute("data-bs-theme") || "light";
+      return root.getAttribute("data-bs-theme") || "dark";
     }
 
     function updateToggle(isDark) {

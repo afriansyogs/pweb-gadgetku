@@ -29,7 +29,7 @@
     const themeIcon = document.getElementById("theme-icon");
 
     function getTheme() {
-      return root.getAttribute("data-bs-theme") || "light";
+      return root.getAttribute("data-bs-theme") || "dark";
     }
 
     function updateToggle(isDark) {
@@ -102,6 +102,24 @@
           }
         });
       });
+    }
+
+    const liveDateTime = document.getElementById("liveDateTime");
+    if (liveDateTime) {
+      function renderDateTime() {
+        const now = new Date();
+        const dateText = new Intl.DateTimeFormat("id-ID", { dateStyle: "full" }).format(now);
+        const timeText = new Intl.DateTimeFormat("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(now);
+        liveDateTime.dateTime = now.toISOString();
+        liveDateTime.textContent = dateText + " · " + timeText;
+      }
+      renderDateTime();
+      setInterval(renderDateTime, 1000);
     }
   </script>
 </body>

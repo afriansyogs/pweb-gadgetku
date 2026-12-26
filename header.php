@@ -6,7 +6,7 @@ $userEmail = $isLoggedIn ? $_SESSION['user_email'] : '';
 $userRole = $isLoggedIn ? $_SESSION['user_role'] : '';
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8" />
@@ -15,9 +15,9 @@ $userRole = $isLoggedIn ? $_SESSION['user_role'] : '';
   <script>
     function getSavedTheme() {
       try {
-        return localStorage.getItem("theme") || "light";
+        return localStorage.getItem("theme") || "dark";
       } catch (error) {
-        return "light";
+        return "dark";
       }
     }
     document.documentElement.setAttribute("data-bs-theme", getSavedTheme());
@@ -50,10 +50,10 @@ $userRole = $isLoggedIn ? $_SESSION['user_role'] : '';
           <div class="d-none d-lg-block">
             <?php if ($isLoggedIn): ?>
               <div class="dropdown">
-                <button class="btn btn-outline-primary rounded-pill d-inline-flex align-items-center gap-2 px-3 dropdown-toggle"
-                  type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 40px;">
+                <button class="btn btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center"
+                  type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun pengguna"
+                  style="width: 40px; height: 40px;">
                   <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
-                  <span class="small fw-semibold text-truncate" style="max-width: 120px;"><?= e($userName) ?></span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                   <li class="px-3 py-2">

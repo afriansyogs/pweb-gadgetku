@@ -5,7 +5,7 @@ $activePage = basename($_SERVER['PHP_SELF']);
 $flash = getFlash();
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 
 <head>
   <meta charset="utf-8" />
@@ -14,9 +14,9 @@ $flash = getFlash();
   <script>
     function getSavedTheme() {
       try {
-        return localStorage.getItem("theme") || "light";
+        return localStorage.getItem("theme") || "dark";
       } catch (error) {
-        return "light";
+        return "dark";
       }
     }
     document.documentElement.setAttribute("data-bs-theme", getSavedTheme());
@@ -41,7 +41,7 @@ $flash = getFlash();
     </div>
   <?php endif; ?>
 
-  <div class="d-flex min-vh-100">
+  <div class="d-flex min-vh-100 admin-shell">
     <aside id="adminSidebar" class="offcanvas-lg offcanvas-start bg-body border-end admin-sidebar d-lg-flex flex-lg-column"
       style="--bs-offcanvas-width: 248px;" tabindex="-1" aria-labelledby="sidebarLabel">
       <div class="offcanvas-header border-bottom px-3 py-3 d-lg-none">
@@ -108,7 +108,7 @@ $flash = getFlash();
       </div>
     </aside>
 
-    <div class="flex-grow-1 d-flex flex-column min-w-0">
+    <div class="flex-grow-1 d-flex flex-column min-w-0 w-100">
       <header class="bg-body border-bottom sticky-top px-3 px-md-4 d-flex justify-content-between align-items-center" style="min-height: 65px;">
         <div class="d-flex align-items-center gap-2">
           <button class="btn btn-outline-secondary d-lg-none d-inline-flex align-items-center justify-content-center"
@@ -125,11 +125,10 @@ $flash = getFlash();
             <i id="theme-icon" class="bi bi-moon-stars-fill" aria-hidden="true"></i>
           </button>
           <div class="dropdown">
-            <button class="btn btn-outline-primary rounded-pill d-inline-flex align-items-center gap-2 px-2 px-sm-3 dropdown-toggle"
+            <button class="btn btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center"
               type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun admin"
-              style="height: 38px;">
+              style="width: 38px; height: 38px;">
               <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
-              <span class="small fw-semibold text-truncate" style="max-width: 120px;"><?= e($_SESSION['user_name']) ?></span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow-sm">
               <li class="px-3 py-2">
@@ -153,4 +152,4 @@ $flash = getFlash();
         </div>
       </header>
 
-      <main class="p-3 p-md-4 flex-grow-1">
+      <main class="p-3 p-md-4 flex-grow-1 min-w-0">
