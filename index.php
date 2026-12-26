@@ -60,12 +60,12 @@ $flash = getFlash();
 
 $teamMembers = [
     [
-        'name' => '',
-        'nim' => '',
-        'major' => '',
-        'campus' => '',
+        'name' => ' Revaya Afhallah Hendrawan ',
+        'nim' => ' A11.2025.16167 ',
+        'major' => ' Teknik Informatika ',
+        'campus' => 'Universitas Dian Nuswantoro ',
         'role' => 'Anggota 1',
-        'photo' => 'assets/img/team/avatar-placeholder.svg',
+        'photo' => 'assets/img/team/member-3.jpeg',
     ],
     [
         'name' => 'Pandu Sabdanabi',
