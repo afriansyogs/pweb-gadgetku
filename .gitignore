@@ -5,6 +5,7 @@ uploads/gallery/*
 
 .env
 .env.*
+!.env.example
 
 vendor/
 *.log

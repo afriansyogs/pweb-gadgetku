@@ -6,7 +6,7 @@ $search = trim($_GET['q'] ?? '');
 $categoryId = (int) ($_GET['category'] ?? 0);
 $minPrice = trim($_GET['min_price'] ?? '');
 $maxPrice = trim($_GET['max_price'] ?? '');
-$sort = $_GET['sort'] ?? 'featured';
+$sort = $_GET['sort'] ?? 'latest';
 
 $hasFilter = $search !== '' || $categoryId > 0 || $minPrice !== '' || $maxPrice !== '';
 
@@ -35,8 +35,10 @@ if ($maxPrice !== '' && is_numeric($maxPrice)) {
     $params[':max_price'] = (int) $maxPrice;
 }
 
-$orderBy = 'p.is_featured DESC, p.id DESC';
-if ($sort === 'price_asc') {
+$orderBy = 'p.id DESC';
+if ($sort === 'featured') {
+    $orderBy = 'p.is_featured DESC, p.id DESC';
+} elseif ($sort === 'price_asc') {
     $orderBy = 'p.price ASC';
 } elseif ($sort === 'price_desc') {
     $orderBy = 'p.price DESC';
@@ -48,7 +50,7 @@ $productSql = 'SELECT p.*, c.name AS category_name FROM products p JOIN categori
 if (!empty($conditions)) {
     $productSql .= ' WHERE ' . implode(' AND ', $conditions);
 }
-$productSql .= ' ORDER BY ' . $orderBy;
+$productSql .= ' ORDER BY ' . $orderBy . ' LIMIT 8';
 
 $productStmt = $pdo->prepare($productSql);
 $productStmt->execute($params);
@@ -172,6 +174,7 @@ require 'header.php';
             <div class="col-12 col-sm-6 col-lg-2">
               <label for="filter-sort" class="form-label small fw-semibold">Urutkan</label>
               <select id="filter-sort" name="sort" class="form-select">
+                <option value="latest" <?= $sort === 'latest' ? 'selected' : '' ?>>Terbaru</option>
                 <option value="featured" <?= $sort === 'featured' ? 'selected' : '' ?>>Unggulan</option>
                 <option value="price_asc" <?= $sort === 'price_asc' ? 'selected' : '' ?>>Termurah</option>
                 <option value="price_desc" <?= $sort === 'price_desc' ? 'selected' : '' ?>>Termahal</option>

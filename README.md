@@ -102,6 +102,27 @@ Relasi utama: **1 Kategori memiliki banyak Produk (`1:N`)**.
    http://127.0.0.1:8000
    ```
 
+## Deploy Production dengan Docker
+
+Khusus untuk Docker, seluruh kredensial database dan akun seed dibaca dari `.env` melalui `docker/db.php` (file `db.php` di root tetap khusus development lokal dan tidak terpengaruh).
+
+1. Salin template environment dan isi kredensial production (pastikan `DB_NAME=gadgetku` agar cocok dengan `database.sql`):
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Build dan jalankan container aplikasi + MariaDB:
+   ```bash
+   docker compose up -d --build
+   ```
+
+3. Jalankan seed data awal (menggunakan `SEED_ADMIN_EMAIL` & `SEED_ADMIN_PASS` dari `.env`):
+   ```bash
+   docker compose exec app php seed.php
+   ```
+
+4. Akses aplikasi di port sesuai `APP_PORT` pada `.env` (default `http://localhost:8000`, disarankan dipasang di belakang reverse proxy HTTPS seperti Nginx/Caddy/Cloudflare Tunnel).
+
 ## Akun Demo (Hasil `seed.php`)
 
 | Role | Email | Password |

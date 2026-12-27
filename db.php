@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 $host = '127.0.0.1';
 $dbname = 'gadget';
 $user = 'root';
-$pass = 'aysql';
+$pass = '';
 
 try {
     $pdo = new PDO(
