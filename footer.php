@@ -2,17 +2,17 @@
     <footer class="text-center py-5 border-top bg-body-tertiary mt-auto">
       <div class="container">
         <nav aria-label="Media sosial" class="d-flex justify-content-center gap-2 mb-3">
-          <a href="#" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center"
+          <a href="https://www.instagram.com/pandusabda_?gwpx=OXA3b2MyOGF6ZnFp&utm_source=qr" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center"
             style="width: 42px; height: 42px;" aria-label="Instagram">
             <i class="bi bi-instagram" aria-hidden="true"></i>
           </a>
-          <a href="#" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center"
+          <a href="https://www.instagram.com/reee.afh?gwpx=aXR1ZGpzNnhndGN2" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center"
             style="width: 42px; height: 42px;" aria-label="Twitter">
-            <i class="bi bi-twitter-x" aria-hidden="true"></i>
+            <i class="bi bi-tiktok" aria-hidden="true"></i>
           </a>
-          <a href="#" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center"
-            style="width: 42px; height: 42px;" aria-label="WhatsApp">
-            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+          <a href="https://www.threads.com/@afriansyogs" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center"
+            style="width: 42px; height: 42px;" aria-label="threads">
+            <i class="bi bi-threads" aria-hidden="true"></i>
           </a>
         </nav>
         <p class="fw-semibold mb-1">GadgetKu — Katalog Aksesoris Gadget</p>
